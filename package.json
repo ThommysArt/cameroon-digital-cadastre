@@ -6,7 +6,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "export": "node scripts/export-deck.mjs"
+    "export": "node scripts/export-deck.mjs",
+    "export:pdf": "node scripts/export-deck.mjs pdf",
+    "export:pptx": "node scripts/export-deck.mjs pptx"
   },
   "type": "module",
   "dependencies": {

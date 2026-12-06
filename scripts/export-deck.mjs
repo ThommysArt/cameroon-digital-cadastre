@@ -4,82 +4,72 @@ import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright'
 import pptxgen from 'pptxgenjs'
 import { createServer } from 'vite'
+import { slides, sources } from '../src/data.ts'
 
 const output = new URL('../public/exports/', import.meta.url)
-const title = 'Digital Cadastre Transformation in Cameroon'
+const title = 'Digital Cadastre · Cameroon'
 const filename = 'cameroon-digital-cadastre'
-const viewport = { width: 1600, height: 900 }
+const viewport = { width: 1920, height: 1080 }
 const wide = { x: 0, y: 0, w: 40 / 3, h: 7.5 }
-const PDF = await PDFDocument.create()
-PDF.setTitle(title)
-const deck = new pptxgen()
-deck.layout = 'LAYOUT_WIDE'
-deck.title = title
+const [format = 'all'] = process.argv.slice(2)
+if (!['all', 'pdf', 'pptx'].includes(format)) throw new Error('Choose pdf, pptx or all.')
 
 const server = await createServer({ server: { host: '127.0.0.1' } })
 let browser
 try {
+  await mkdir(output, { recursive: true })
   await server.listen()
-  browser = await chromium.launch({
-    executablePath: process.env.CADASTRE_CHROMIUM_PATH,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-  })
+  browser = await chromium.launch({ executablePath: process.env.CADASTRE_CHROMIUM_PATH })
   const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
-  await page.goto(server.resolvedUrls.local[0])
-  await page.locator('#slide-title').waitFor()
-  await page.emulateMedia({ media: 'screen' })
+  const root = server.resolvedUrls.local[0]
 
-  const total = Number((await page.locator('#slide-count').innerText()).split('/')[1])
-  for (let index = 0; index < total; index++) {
-    await page.locator('#notes').click()
-    const notes = await page.locator('.notes-copy').textContent()
-    await page.keyboard.press('Escape')
-
-    const footer = page.locator('.deck-footer')
-    await footer.evaluate((element) => { element.style.visibility = 'hidden' })
+  async function ready() {
     await page.evaluate(async () => {
       await document.fonts.ready
-      await Promise.all([...document.images].map((image) => image.decode()))
+      await Promise.all([...document.images].filter((image) => image.loading !== 'lazy' || image.getClientRects().length)
+        .map((image) => image.decode()))
     })
-
-    const map = page.locator('[data-map]')
-    const onMap = await map.count()
-    if (onMap) await map.locator('canvas').waitFor()
-    const screenshot = await page.screenshot({ type: 'jpeg', quality: 94 })
-    const slide = deck.addSlide()
-    slide.addImage({ data: `image/jpeg;base64,${screenshot.toString('base64')}`, ...wide,
-      altText: await page.locator('#slide-title').innerText() })
-    slide.addNotes(notes)
-
-    if (onMap) {
-      // Preserve the canvas as a print-safe image while retaining live map labels in the PDF.
-      const surface = map.locator('.geo-surface')
-      const mapImage = await surface.screenshot({ type: 'jpeg', quality: 94 })
-      await surface.evaluate(async (element, data) => {
-        const image = new Image()
-        image.className = 'export-map-image'
-        image.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'
-        image.src = data
-        await image.decode()
-        element.append(image)
-      }, `data:image/jpeg;base64,${mapImage.toString('base64')}`)
-    }
-    const slidePdf = await PDFDocument.load(await page.pdf({
-      width: `${viewport.width}px`, height: `${viewport.height}px`, printBackground: true,
-    }))
-    if (slidePdf.getPageCount() !== 1) throw new Error(`Slide ${index + 1} spilled onto another page.`)
-    const [pdfPage] = await PDF.copyPages(slidePdf, [0])
-    PDF.addPage(pdfPage)
-
-    if (onMap) await map.locator('.export-map-image').evaluate((element) => element.remove())
-    await footer.evaluate((element) => { element.style.visibility = '' })
-    console.log(`Rendered ${index + 1}/${total}`)
-    if (index + 1 < total) await page.keyboard.press('ArrowRight')
   }
 
-  await mkdir(output, { recursive: true })
-  await writeFile(new URL(`${filename}.pdf`, output), await PDF.save())
-  await deck.writeFile({ fileName: fileURLToPath(new URL(`${filename}.pptx`, output)), compression: true })
+  if (format !== 'pptx') {
+    for (const [mode, multiplier] of [['slides', 1], ['notes', 2]]) {
+      await page.goto(`${root}?print=${mode}`)
+      await page.locator('#print-deck').waitFor({ state: 'attached' })
+      await page.emulateMedia({ media: 'print' })
+      await ready()
+      const bytes = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true })
+      const pdf = await PDFDocument.load(bytes)
+      const actual = pdf.getPageCount()
+      if (actual !== slides.length * multiplier) throw new Error(`${mode}: found ${actual} pages; expected ${slides.length * multiplier}.`)
+      const suffix = mode === 'notes' ? '-notes' : ''
+      await writeFile(new URL(`${filename}${suffix}.pdf`, output), bytes)
+      console.log(`Rendered ${actual} PDF pages (${mode}).`)
+    }
+  }
+
+  if (format !== 'pdf') {
+    await page.emulateMedia({ media: 'screen' })
+    const deck = new pptxgen()
+    deck.layout = 'LAYOUT_WIDE'
+    deck.title = title
+    deck.subject = 'ECE · Option B classroom proposal'
+    for (const definition of slides) {
+      await page.goto(`${root}?export#${definition.id}`)
+      await page.locator(`#stage > .${definition.id}`).waitFor()
+      await ready()
+      const screenshot = await page.locator('#stage').screenshot({ type: 'jpeg', quality: 94 })
+      const slide = deck.addSlide()
+      slide.addImage({ data: `image/jpeg;base64,${screenshot.toString('base64')}`, ...wide, altText: definition.title })
+      const references = (definition.refs ?? []).map((key) => {
+        const { title, detail, url } = sources[key]
+        return [title + '. ' + detail, url].filter(Boolean).join(' ')
+      })
+      const notes = [definition.notes, ...references].join('\n\n')
+      slide.addNotes(notes)
+    }
+    await deck.writeFile({ fileName: fileURLToPath(new URL(`${filename}.pptx`, output)), compression: true })
+    console.log(`Rendered ${slides.length} PowerPoint slides with notes.`)
+  }
 } finally {
   await browser?.close()
   await server.close()

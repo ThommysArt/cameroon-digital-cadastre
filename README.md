@@ -1,26 +1,35 @@
-# Digital cadastre in Cameroon
+# Digital Cadastre · Cameroon
 
-A classroom presentation on a proposed public land-title verification service for Soa. It uses Vite, GSAP and Three.js.
+A 14-slide classroom pitch for ECE École d’Ingénieurs, Digital Transformation and Business Models, Option B. It proposes a public land-record verification pilot in Soa for existing titled parcels.
 
-## Run locally
+## Run and present
+Use Node.js 24 or later.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Use the arrow keys or the slide controls to present. The map advances with the same controls. Speaker notes contain references and additional detail for each slide.
+Navigate with the arrows, Space, Page Up, Page Down, Home, End, or a swipe. Press **O** or **G** for the overview, **P** for a synchronized presenter window, and **N** for rehearsal notes. Append `?presenter` to open presenter mode directly. The allocated slide times total 14:35.
 
-`npm run build` writes the deployable site to `dist/`. GitHub Actions verifies the build. The production presentation is deployed with Vercel.
+Ctrl+P prints the 14 slides in landscape. Open `?print=notes` and print for a notes page after each slide. The Downloads menu serves both PDFs and the PowerPoint, with full-slide images and embedded notes.
 
-The opening story, case examples and parcel divisions are fictional. Published surveys supply context. Service targets are planning estimates from the ECE final assessment.
+## Regenerate exports
 
-## Map data
+```sh
+npx playwright install chromium
+npm run export
+npm run build
+```
 
-Country outlines and city positions come from [Natural Earth](https://www.naturalearthdata.com/). The ten region polygons come from [geoBoundaries v6, Cameroon ADM1](https://www.geoboundaries.org/api/current/gbOpen/CMR/ADM1/), credited to geoBoundaries and Wikimedia under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Region boundaries are simplified for presentation.
+Use `npm run export:pdf` or `npm run export:pptx` to regenerate one format. Vite builds the static site to `dist/`. Production is served by Vercel.
 
-Bundled roads come from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/), via the [OpenMapTiles](https://openmaptiles.org/) schema and the OpenFreeMap planet tileset dated 22 November 2026. Street geometry is simplified. The sample parcel polygons are drawn within a block defined by streets. The map uses no runtime map-service requests and has a Canvas 2D fallback.
+## Data and references
 
-## Regenerate downloads
+Slide timing, sources, survey figures, pilot scenarios, and the Group 5 roster are in [src/data.ts](src/data.ts). The presentation shows the sources for each claim and includes full references in the notes. The street base is simplified from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL, via the OpenFreeMap/OpenMapTiles data used by the earlier deck. The parcel outlines are fictional. Country silhouettes use [Natural Earth](https://www.naturalearthdata.com/).
 
-The export menu serves the PDF and PowerPoint files in `public/exports/`. After editing the deck, run `npx playwright install chromium` once and then `npm run export` to refresh both downloads. PowerPoint uses full-slide images with speaker notes. The PDF preserves selectable text and freezes the map at each slide's camera position.
+- Tanzania. USAID, [*Case Study: The Evolution of MAST*](https://www.land-links.org/wp-content/uploads/2022/07/Case-Study-Evolution-of-MAST-July-2022.pdf#page=9), July 2022, p. 7. The cost comparison is for production of a customary occupancy certificate.
+- Rwanda. Ministry of Environment, [Land Tenure Regularisation Programme closure remarks](https://www.environment.gov.rw/news-detail/remarks-by-minister-biruta-at-land-tenure-regularisation-programme-closure-workshop-1).
+- India. Government of Karnataka, [Bhoomi project summary](https://bagalkot.nic.in/en/bhoomi/).
+
+The team still needs to confirm the roster transcription and speaker assignments, the lecturer’s acceptance of the web format, the proposed technology choices, the procurement and pricing assumptions, and the cost inputs for pilot evaluation.

@@ -1,39 +1,44 @@
-export const icon = (name, className = '') => `<i data-lucide="${name}" class="${className}" aria-hidden="true"></i>`
+import maps from './assets/maps.json'
 
-export const parcelMark = `<svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="m5 7 15-3 9 7-2 15-15 4-7-8V7Z M20 4l-3 24M5 17l23-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+export const icon = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`
 
-export function parcelDrawing() {
-  return `<svg class="parcel-drawing" viewBox="0 0 590 365" role="img" aria-label="Two illustrative plans overlap on the same plot">
-    <defs>
-      <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#a9caba" stroke-opacity=".16"/></pattern>
-      <pattern id="hatch" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M0 0V8" stroke="#f8a57e" stroke-width="3"/></pattern>
-      <clipPath id="plan-b"><path d="M241 126 470 89 524 240 319 297Z"/></clipPath>
-    </defs>
-    <rect width="590" height="365" fill="url(#grid)"/>
-    <g fill="none" stroke="#7ea091" stroke-opacity=".45" stroke-width="1.3">
-      <path d="M12 88 122 95 164 112 326 78 504 42 585 64M51 322l78-30 115 24 113 12 147-21 77 17M91 96l-28 92 42 108M504 42l28 75 53 24M523 271l62-24"/>
-      <path d="m114 126 263-57 43 171-247 57Z" fill="#a5ce8b" fill-opacity=".29" stroke="#c8eaa2" stroke-width="2.1"/>
-      <path d="M241 126 470 89 524 240 319 297Z" fill="#eda17f" fill-opacity=".23" stroke="#f5ac89" stroke-width="2.1" stroke-dasharray="6 4"/>
-      <path d="m114 126 263-57 43 171-247 57Z" fill="url(#hatch)" stroke="none" clip-path="url(#plan-b)"/>
-    </g>
-    <g fill="#c8eaa2"><circle cx="114" cy="126" r="4"/><circle cx="377" cy="69" r="4"/><circle cx="420" cy="240" r="4"/><circle cx="173" cy="297" r="4"/></g>
-    <g fill="#f5ac89"><circle cx="241" cy="126" r="4"/><circle cx="470" cy="89" r="4"/><circle cx="524" cy="240" r="4"/><circle cx="319" cy="297" r="4"/></g>
-    <g fill="#e1eadc" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="500">
-      <text x="143" y="185">PLAN A</text><text x="427" y="195">PLAN B</text>
-      <text x="321" y="197" text-anchor="middle" fill="#fff3e1" font-size="34" font-weight="bold">?</text>
-    </g>
-    <path d="M48 51v28m-14-14h28m476 234v24m-12-12h24" stroke="#bfd3be" stroke-opacity=".6"/>
-  </svg>`
+export const photoAlt = 'Fictional Nadia holds a folder on a red-earth plot with a house behind her.'
+
+export function globe() {
+  return `<div class="globe-intro" aria-hidden="true">
+    <div class="globe-text"><span class="eyebrow">Digital Cadastre · Cameroon</span><strong>Somewhere on this planet,<br/>a family is building its future.</strong><span>ECE École d’Ingénieurs · Option B</span></div>
+    <svg class="globe" viewBox="0 0 640 640">
+      <defs><clipPath id="globe-edge"><circle cx="320" cy="320" r="290"/></clipPath><radialGradient id="ocean"><stop stop-color="#375749"/><stop offset="1" stop-color="#182e25"/></radialGradient></defs>
+      <circle cx="320" cy="320" r="290" fill="url(#ocean)" stroke="#77a287" stroke-width="2"/>
+      <g clip-path="url(#globe-edge)"><g fill="none" stroke="#799e85" opacity=".42">
+        <ellipse cx="320" cy="320" rx="213" ry="290"/><ellipse cx="320" cy="320" rx="111" ry="290"/>
+        <path d="M25 320h590M25 210q295 65 590 0M25 430q295-65 590 0M320 30v580"/>
+      </g><g class="globe-land"><path d="${maps.africa}" fill="#9db99b" stroke="#2d4d3c" stroke-width="1"/><path d="${maps.cameroon}" fill="#db916e" stroke="#fff1df" stroke-width="2"/></g></g>
+    </svg>
+  </div>`
 }
 
-export function evidenceMap() {
-  return `<div class="evidence-map" data-reveal>
-    <div class="evidence-node"><span class="node-icon">${icon('clipboard-list')}</span><div><strong>Case reference</strong><small>Who asked and what needs checking</small></div></div>
-    <span class="evidence-connector">${icon('arrow-down')}</span>
-    <div class="evidence-node"><span class="node-icon">${icon('layers')}</span><div><strong>Evidence and parcel links</strong><small>Source, location, related titles and gaps</small></div></div>
-    <span class="evidence-connector">${icon('arrow-down')}</span>
-    <div class="evidence-node"><span class="node-icon">${icon('book-open-check')}</span><div><strong>Findings and action history</strong><small>Who reviewed each issue and why</small></div></div>
-    <span class="evidence-connector">${icon('arrow-down')}</span>
-    <div class="evidence-node final-node"><span class="node-icon">${icon('file-check-2')}</span><div><strong>Authorized response</strong><small>Evidence basis, limits and next action</small></div></div>
-  </div>`
+const planA = 'M228 184 483 134 567 368 271 406Z'
+const planB = 'M386 219 655 154 767 375 468 445Z'
+
+export function parcelDrawing(id, close = false) {
+  return `<svg class="parcel-map" viewBox="0 0 900 540" role="img" aria-label="${close ? 'One fictional parcel outlined over a simplified street map.' : 'Two fictional parcel plans overlap in the hatched area of a simplified street map.'}">
+  <defs>
+    <pattern id="grid-${id}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#bcc8b6" stroke-width=".8"/></pattern>
+    <pattern id="hatch-${id}" width="13" height="13" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M0 0V13" stroke="#a5412b" stroke-width="4"/></pattern>
+    <clipPath id="clip-${id}"><path d="${planB}"/></clipPath>
+  </defs>
+  <rect width="900" height="540" fill="#e6ebdf"/>
+  <rect width="900" height="540" fill="url(#grid-${id})"/>
+  <path d="${maps.roads}" fill="none" stroke="#bec2ae" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${maps.roads}" fill="none" stroke="#faf9f3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="plan plan-a" pathLength="1" d="${planA}" fill="#68916e" fill-opacity=".26" stroke="#376c4a" stroke-width="6"/>
+  ${close ? '' : `<path class="plan plan-b" pathLength="1" d="${planB}" fill="#bd674e" fill-opacity=".2" stroke="#a5412b" stroke-width="6"/>
+  <path class="overlap" d="${planA}" fill="url(#hatch-${id})" clip-path="url(#clip-${id})"/>
+  <g fill="#1f3328" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="500" paint-order="stroke" stroke="#f8f6ea" stroke-width="5"><text x="275" y="270">NADIA</text><text x="563" y="319">STRANGER</text></g>`}
+</svg>`
+}
+
+export function country(name) {
+  return `<svg class="country" viewBox="0 0 130 130" role="img" aria-label="Outline of ${name}"><path d="${maps[name]}" fill="currentColor"/></svg>`
 }
