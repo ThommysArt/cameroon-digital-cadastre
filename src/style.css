@@ -90,8 +90,8 @@ svg { display: block; flex-shrink: 0; }
 em { color: var(--accent); font-style: normal; }
 
 /* The story and its return use the original photograph at full stage height. */
-.slide.full { padding: 0; display: grid; grid-template-columns: .93fr 1.07fr; }
-.story-copy, .closing-copy { padding: 80px 55px 85px 104px; display: grid; align-content: center; gap: 24px; }
+.slide.full { padding: 0; display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); grid-template-rows: minmax(0, 1fr); }
+.story-copy, .closing-copy { min-width: 0; padding: 80px 55px 85px 104px; display: grid; align-content: center; gap: 24px; }
 .the-story h1 { font-size: 135px; margin-top: 24px; }
 .story-copy .caption { margin-top: 13px; font-size: 20px; }
 .story-pointer { display: flex; align-items: center; gap: 13px; color: var(--accent); font-size: 28px; font-weight: 770; }
@@ -334,13 +334,13 @@ em { color: var(--accent); font-style: normal; }
 .team-grid p { font-size: 25px; }
 .team-grid small { color: var(--muted); font: 500 19px/1.3 var(--mono); }
 
-.close.slide { grid-template-columns: 1fr .99fr; }
+.close.slide { grid-template-columns: minmax(0, 1fr) minmax(0, .99fr); }
 .closing-copy { z-index: 1; padding-bottom: 125px; }
 .closing-copy h1 { font-size: 132px; }
 .asks { padding-left: 1.15em; display: grid; gap: 12px; font-size: 36px; font-weight: 700; }
 .asks li::marker { color: var(--lime); }
 .closing-line { font-size: 32px; color: var(--lime); font-weight: 650; }
-.closing-image { position: relative; min-height: 0; }
+.closing-image { position: relative; min-height: 0; min-width: 0; }
 .closing-image .story-photo { filter: saturate(.72); }
 .closing-map { position: absolute; bottom: 42px; right: 43px; width: 460px; max-width: 65%; }
 .closing-map .parcel-map { border: 1px solid #8da78f; border-radius: 7px; }
