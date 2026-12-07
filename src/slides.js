@@ -2,7 +2,7 @@ import photo from './assets/opening-story.webp'
 import smallPhoto from './assets/opening-story-small.webp'
 import qr from './assets/site-qr.svg'
 import { country, globe, icon, parcelDrawing, photoAlt } from './graphics.js'
-import { adkar, canvas, cases, COHORT, flow, INS, layers, measurement, milestones, roles, safeguards, scenarios, SITE, slides, SOA, sources, TANZANIA, targets, team } from './data.ts'
+import { adkar, canvas, cases, COHORT, detailBySlide, flow, INS, layers, measurement, milestones, roles, safeguards, scenarios, SITE, slides, SOA, sources, TANZANIA, targets, team } from './data.ts'
 
 const number = new Intl.NumberFormat('en-US')
 const fmt = (value) => number.format(value)
@@ -14,14 +14,13 @@ const sourceLinks = (keys = []) => keys.map((key) => {
   const { title, url } = sources[key]
   return url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span>${title}</span>`
 }).join('<span aria-hidden="true"> · </span>')
-const pill = (text) => `<span class="pill">${text}</span>`
-const image = (opening = false) => `<picture class="photo-wrap"><source media="(max-width: 720px) and (orientation: portrait)" srcset="${smallPhoto}"/><img class="story-photo" src="${photo}" alt="${photoAlt}" width="1500" height="1000" ${opening ? 'fetchpriority="high"' : 'loading="lazy"'}/></picture>`
+const image = (opening = false) => `<picture class="photo-wrap"><source media="(max-width: 770px) and (orientation: portrait)" srcset="${smallPhoto}"/><img class="story-photo" src="${photo}" alt="${photoAlt}" width="1500" height="1000" ${opening ? 'fetchpriority="high"' : 'loading="lazy"'}/></picture>`
 
-const heading = (slide) => `<header class="slide-heading"><p class="eyebrow">${slide.eyebrow}</p><h1>${slide.title}</h1></header>`
+const heading = (slide, title = slide.title) => `<header class="slide-heading"><p class="eyebrow">${slide.eyebrow}</p><h1>${title}</h1></header>`
 const foot = (slide, index) => `<footer class="slide-footer"><span>DIGITAL CADASTRE · SOA PILOT · CLASSROOM PROPOSAL</span><span class="source-line">${sourceLinks(slide.refs)}</span><span>${count(index)}</span></footer>`
 
 export function noteContent(slide) {
-  return `<p class="script">${slide.notes}</p>${slide.refs ? `<h3>References</h3><ul class="references">${slide.refs.map((key) => {
+  return `<p class="script">${slide.notes}</p>${detailBySlide[slide.id] ? `<h3>Supporting detail</h3>${list(detailBySlide[slide.id])}` : ''}${slide.refs ? `<h3>References</h3><ul class="references">${slide.refs.map((key) => {
     const { title, detail, url } = sources[key]
     return `<li>${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}. ${detail}</li>`
   }).join('')}</ul>` : ''}`
@@ -41,98 +40,194 @@ export function targetRows(scenario) {
       `Assumed completion: ${before / COHORT * 100}%. Pilot target: ${goal / COHORT * 100}% of comparable requests.`,
     ][i]
     const bar = (value, css, name) => `<div class="bar-line"><span class="bar-track" aria-hidden="true"><span class="bar-fill ${css}" style="--bar-width:${value / max * 100}%"></span></span><b><span class="sr-only">${name}: </span>${fmt(value)} ${unit}</b></div>`
-    return `<div class="target-row"><div class="metric"><strong>${label}</strong><details class="calculation"><summary>How we got there</summary><p>${details}</p></details><small class="print-scenarios">Conservative ${fmt(after[0])} · Stretch ${fmt(after[2])}</small></div>
+    return `<div class="target-row"><div class="metric"><strong>${label}</strong><details class="calculation"><summary>Calculation</summary><p>${details}</p></details><small class="print-scenarios">Conservative ${fmt(after[0])} · Stretch ${fmt(after[2])}</small></div>
       <div class="pair">${bar(before, 'baseline', 'Assumed baseline')}${bar(goal, 'goal', 'Pilot target')}</div><span class="delta">${delta}</span></div>`
   }).join('')
 }
 
+const symbol = (name) => `<span class="symbol">${icon(name)}</span>`
+const label = (copy) => `<p class="eyebrow">${copy}</p>`
+const caption = (copy) => `<p class="caption">${copy}</p>`
+const arrow = () => `<span class="diagram-arrow" aria-hidden="true">${icon('arrow-right')}</span>`
+const feature = (name, title, copy) => `<div class="feature">${symbol(name)}<div><strong>${title}</strong>${copy ? `<span>${copy}</span>` : ''}</div></div>`
+
+function folder(name, alternate) {
+  return `<div class="folder ${alternate ? 'other' : ''}"><svg viewBox="0 0 220 145" aria-hidden="true">
+    <path class="folder-shell" d="M5 137V22q0-9 10-9h56l17 15h116q11 0 11 11v98Z"/><path class="folder-sheet" d="M42 129V44h136v85Z"/>
+    <path class="folder-plan" d="m63 78 90-16 13 43-82 14Z M112 72l18 42"/><path class="folder-front" d="M5 137l15-36h180l15 36Z"/>
+    </svg><strong>${name}</strong></div>`
+}
+
 const body = {
-  'the-story': (slide, index, mode) => `<div class="story-copy">
-    <p class="eyebrow">${slide.eyebrow}</p>
-    <h1>She paid for the land.<br/><em>So did he.</em></h1>
-    <p>A stranger arrives at Nadia’s plot with a different plan for the same land.</p>
-    <p class="story-pointer"><span aria-hidden="true">↳</span> At the registry, one file is missing.</p>
-    <small>ECE École d’Ingénieurs · Digital Transformation and Business Models<br/>Stéphane Rosenwald · 2026–2027 · Option B</small>
+  'the-story': (slide, mode) => `<div class="story-copy">
+    ${heading(slide, 'She paid for<br/>the land.<br/><em>So did he.</em>')}
+    <p class="lead">Two plans for the same plot.</p>
+    <p class="story-pointer">${icon('corner-down-right')} One file is missing at the registry.</p>
+    ${caption('ECE · Digital Transformation and Business Models · Option B')}
     </div>${image(true)}${mode === 'live' ? globe() : ''}`,
-  'two-folders': () => `<div class="split folders-layout">
-    <div><p class="lead">Who can give them an answer they can trust?</p>
-    <div class="folders">${['Nadia', 'The stranger'].map((name, i) => `<div class="folder ${i ? 'other' : ''}"><svg viewBox="0 0 220 145" aria-hidden="true"><path class="folder-shell" d="M5 137V22q0-9 10-9h56l17 15h116q11 0 11 11v98Z"/><path class="folder-sheet" d="M42 129V44h136v85Z"/><path class="folder-plan" d="m63 78 90-16 13 43-82 14Z M112 72l18 42"/><path class="folder-front" d="M5 137l15-36h180l15 36Z"/></svg><strong>${name}</strong></div>`).join('')}</div></div>
-    <figure class="map-card">${parcelDrawing('claim')}<figcaption>Fictional parcels <span>Soa · near Yaoundé</span></figcaption></figure></div>`,
-  'why-hard': () => `<div class="three evidence">
-    <article class="card"><p class="eyebrow">Cameroon households</p><strong class="big">${INS.titled}%</strong><p>own their residence with a title. ${INS.ownedNoTitle}% own without one.</p><p class="minor">Urban ${INS.urbanTitled}% · Rural ${INS.ruralTitled}%<br/>2021 housing survey · ${fmt(INS.households)} households</p>${pill('Housing survey, not land-area coverage')}</article>
-    <article class="card"><p class="eyebrow">Soa owner declarations</p><strong class="big">${fmt(SOA.title)} <small>of ${fmt(SOA.ownerDeclarations)}</small></strong><p>reported holding a title.</p><p class="minor">${fmt(SOA.applicationInProgress)} pending · ${fmt(SOA.noTitle)} without title · ${SOA.noAnswer} no answer<br/>${fmt(SOA.properties)} properties surveyed (${fmt(SOA.built)} built, ${SOA.unbuilt} unbuilt)</p>${pill('Declarations, not validated titles')}</article>
-    <article class="card"><p class="eyebrow">Institutional reports</p><strong class="big words">Overlaps<br/>Falsification<br/>Contradictory decisions</strong><p>MINDCAF and the Supreme Court flagged these issues in 2026.</p>${pill('Failure types, not measured prevalence')}</article>
-    </div><p class="strip">These figures describe the problem. They do not measure land disputes in Soa.</p>`,
-  'the-idea': () => `<div class="loop"><ol>
-    ${[['user-round','Citizens','Bring evidence they already hold.'],['landmark','Officials','Examine sources and handle conflicts.'],['layers','Specialist teams','Integrate reviewed data and investigate gaps.']].map(([symbol, title, copy]) => `<li class="card"><span class="symbol">${icon(symbol)}</span><strong>${title}</strong><p>${copy}</p></li>`).join('')}
-    </ol><div class="loop-output"><span aria-hidden="true">↻</span><b>Accountable response + reusable evidence</b><span>Feeds the next case</span></div></div>
-    <p class="lead accent">Each case leaves something behind.</p>
-    <p class="strip">Initial scope: existing titled parcels in Soa. Public authorities keep official records and land-right decisions.</p>`,
-  'case-flow': () => `<ol class="step-grid six">${flow.map(([symbol, title, copy]) => `<li class="card"><span class="symbol">${icon(symbol)}</span><strong>${title}</strong><p>${copy}</p></li>`).join('')}</ol>
-    <div class="case-layout"><section aria-label="Fictional case outcomes">
-    <div class="switch case-switch" role="tablist" aria-label="Fictional case outcome">${cases.map((item, index) => `<button id="outcome-${index}" type="button" role="tab" aria-selected="${index === 0}" aria-controls="example-${index}" tabindex="${index === 0 ? 0 : -1}" data-case="${index}">${item.label}</button>`).join('')}</div>
-    <div class="case-results">${cases.map((item, index) => `<article id="example-${index}" class="card case-result" role="tabpanel" aria-labelledby="outcome-${index}" ${index ? 'hidden' : ''}><p class="eyebrow">SOA-0042 · Fictional · ${item.label}</p><h2>${item.result}</h2><p>${item.detail}</p></article>`).join('')}</div>
-    <p class="minor">A referral leaves the dispute open. Closing a service case leaves any legal question open.</p></section>
-    <aside class="card layer-card"><h2>Four layers, kept separate</h2><ol>${layers.map((layer) => `<li>${layer}</li>`).join('')}</ol><p>Case progress, evidence quality and legal status have separate fields.</p></aside></div>`,
-  'proven-elsewhere': () => `<div class="three precedents">${[
-    ['Tanzania', `USAID reported $${TANZANIA.endOfProgram} per customary occupancy certificate by project end, versus about $${TANZANIA.traditional} with traditional methods.`, 'Reuse citizen-held evidence. Focus experts on gaps.'],
-    ['Rwanda', 'Community participation supported land registration at national scale.', 'Help citizens contribute through an assisted process.'],
-    ['India', 'Karnataka’s Bhoomi digitized existing records and made them available through kiosks.', 'Check existing records and give citizens access.'],
-    ].map(([name, finding, borrow]) => `<article class="card"><div class="precedent-title"><h2>${name}</h2>${country(name)}</div><p>${finding}</p><p class="borrow"><strong>What we borrow</strong><br/>${borrow}</p></article>`).join('')}</div>
-    <div class="strip"><strong>Our hypothesis for Soa</strong> · Reusing verified evidence and focusing specialists on gaps could save work. The pilot measures effort and quality. ${pill('Precedents, not proof for Soa')}</div>`,
-  'business-model': () => `<p class="strip canvas-ribbon"><strong>Business to government</strong> · The institution commissions and governs. The provider configures and supports.</p>
-    <div class="canvas">${canvas.map(([key, title, items]) => `<article class="card canvas-${key}"><h2>${title}</h2>${list(items)}</article>`).join('')}</div>
-    <div class="position"><p><strong>Existing initiative</strong> · Ministry land-services digitalization and platform scoping. We propose a complementary workflow layer.</p>
-    <p><strong>Market path</strong> · Soa first. Other offices and communes are potential buyers if the pilot supports expansion. Validate procurement eligibility and commercial feasibility.</p></div>`,
-  'technology': () => `<div class="tech-layout"><ol class="architecture">
-    ${[
-      ['Channels','Assisted desk app · Low-bandwidth citizen web/mobile · Limited-content SMS status notices'],
-      ['Cloud case platform','Workflow engine · Role-based access · Audit log'],
-      ['Evidence and data',`${layers.join(' · ')}. Keep provenance, versions, coordinate reference and precision. Export documented formats.`],
-      ['Integration','Connect to existing title and parcel systems. Reuse institution identifiers.'],
-      ['AI assists, never decides','OCR and field extraction · Candidate parcel matches · Overlap and inconsistency flags · Missing-evidence checklist'],
-    ].map(([title, copy], i) => `<li class="card ${i === 4 ? 'ai' : ''}"><strong>${title}</strong><p>${copy}</p></li>`).join('')}</ol>
-    <aside class="tech-aside"><div class="card ai"><p class="eyebrow">Human in the loop</p><h2>A designated public authority approves every response.</h2><p>Examiners can review and override every logged AI suggestion. AI never approves a response.</p></div>
-    <p><strong>Optional later</strong> · GNSS or drone survey data for geographic gaps (IoT input).</p></aside></div>
-    <p class="strip">Classroom prototype uses fictional records and simulated roles. Production authentication and official integrations are outside the demo.</p>`,
-  'governance': () => `<div class="gov-layout"><section><h2>Decision and delivery roles</h2><ol class="roles">${roles.map(([role, duty]) => `<li><strong>${role}</strong><span>${duty}</span></li>`).join('')}</ol>
-    <p class="minor">Sensitive corrections require independent, authorized review. Technical administrators have no land-decision authority.</p></section>
-    <section><h2>Proposed safeguards</h2><div class="security">${safeguards.map(([title, copy]) => `<article class="card"><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>
-    <p class="minor">Institutional review includes personal-data law No. 2024/017 and the FAO tenure guidelines. Compliance remains to be assessed.</p></section></div>
-    <div class="gov-strips"><p class="strip"><strong>Leadership</strong> · Set a public-service purpose, remove obstacles and encourage staff to report defects.</p>
-    <p class="strip"><strong>Citizen protection</strong> · Assisted access. Agree retention and hosting with the institution.</p></div>`,
-  'pilot-plan': () => `<ol class="step-grid five">${milestones.map(([symbol, title, copy], i) => `<li class="card"><div class="step-top"><span class="symbol">${icon(symbol)}</span><span>0${i + 1}</span></div><strong>${title}</strong><p>${copy}</p></li>`).join('')}</ol>
+
+  'two-folders': (slide, mode) => `<div class="map-copy">
+    ${heading(slide, 'Two people.<br/> Two folders.')}
+    <div class="folders">${folder('Nadia', false)}${folder('The stranger', true)}</div>
+    <p class="lead">Who can give them an answer they can trust?</p>
+    ${mode === 'interactive' ? '<button class="map-replay" type="button" data-map-replay>Replay map zoom</button>' : ''}
+    </div>
+    <figure class="conflict-map">
+      ${parcelDrawing('claim-' + mode)}
+      <figcaption class="caption"><span>Fictional parcels · near Yaoundé</span><strong>Hatched area: both claims</strong></figcaption>
+    </figure>`,
+
+  'why-hard': (slide) => {
+    const occupancy = [
+      ['With title', INS.titled], ['Without title', INS.ownedNoTitle], ['Other occupancy', Number((100 - INS.titled - INS.ownedNoTitle).toFixed(1))],
+    ]
+    const declarations = [
+      ['Title reported', SOA.title], ['Pending', SOA.applicationInProgress], ['No title', SOA.noTitle], ['No answer', SOA.noAnswer],
+    ]
+    const segments = declarations.map(([, value]) => value / SOA.ownerDeclarations * 100)
+    const stops = segments.map((segment, i) => {
+      const start = segments.slice(0, i).reduce((sum, item) => sum + item, 0)
+      return `var(--series-${i}) ${start}% ${start + segment}%`
+    }).join(', ')
+    return `${heading(slide, 'The evidence is scattered.<br class="mobile-break"/> Records disagree.')}
+      <div class="survey-grid">
+        <figure class="survey national">
+          ${label('Cameroon · 2021 housing survey')}
+          <strong class="big-number">${INS.titled}<small>%</small></strong>
+          <figcaption>Own their home with a title</figcaption>
+          <div class="occupancy-bar" aria-hidden="true">${occupancy.map(([, value], i) => `<span style="width:${value}%;background:var(--series-${i})"></span>`).join('')}</div>
+          <ul class="chart-labels">${occupancy.map(([name, value], i) => `<li style="--series:var(--series-${i})"><i></i><strong>${value}%</strong> ${name}</li>`).join('')}</ul>
+        </figure>
+        <figure class="survey soa">
+          ${label(`Soa · ${fmt(SOA.ownerDeclarations)} owner declarations`)}
+          <div class="donut-layout"><div class="donut" style="--segments:${stops}"><div><strong>${fmt(SOA.title)}</strong><small>Reported a title</small></div></div>
+          <ul class="chart-labels">${declarations.map(([name, value], i) => `<li style="--series:var(--series-${i})"><i></i><span>${name}</span><strong>${fmt(value)}</strong></li>`).join('')}</ul></div>
+          <figcaption>Self-reported status on built properties</figcaption>
+        </figure>
+      </div>
+      <div class="issue-line">${icon('git-compare')} <strong>Overlaps · Falsification · Conflicting decisions</strong><span>Neither survey counts disputes.</span></div>`
+  },
+
+  'the-idea': (slide) => `<div class="split-layout idea-layout">
+    <div class="split-copy">${heading(slide, 'Help one family.<br/>Improve the system<br/>for the next.')}
+    <p class="lead">An answer for the family.<br/>Evidence for the next case.</p>
+    ${caption('Soa pilot · Existing titled parcels only')}</div>
+    <figure class="loop-figure" aria-label="Citizens submit evidence, public officials verify and approve, and specialists integrate reviewed records for reuse.">
+      <ol class="loop-steps">${[
+        ['user-round', 'Citizens', 'Bring documents'],
+        ['landmark', 'Public officials', 'Check and approve'],
+        ['layers', 'Specialists', 'Integrate reviewed evidence'],
+      ].map(([glyph, title, action]) => `<li>${feature(glyph, title, action)}</li>`).join('')}</ol>
+      <div class="loop-back">${icon('corner-down-left')} <span>Evidence feeds the next case</span></div>
+      <figcaption class="caption">Official records and decisions stay with public authorities.</figcaption>
+    </figure></div>`,
+
+  'case-flow': (slide, mode) => {
+    const interactive = mode === 'interactive'
+    return `${heading(slide)}
+      <ol class="flow-rail">${flow.map(([glyph, title, copy]) => `<li>${symbol(glyph)}<strong>${title}</strong><span>${copy}</span></li>`).join('')}</ol>
+      <div class="case-layout"><section class="case-demo" aria-label="Fictional case outcomes">
+      <div class="case-toolbar">${label('SOA-0042 · Fictional case')}
+      ${interactive ? `<div class="switch case-switch" role="tablist" aria-label="Fictional case outcome">${cases.map((item, index) => `<button id="outcome-${index}" type="button" role="tab" aria-selected="${index === 0}" aria-controls="example-${index}" tabindex="${index === 0 ? 0 : -1}" data-case="${index}">${item.label}</button>`).join('')}</div>` : ''}</div>
+      <div class="case-results">${cases.map((item, index) => `<article class="case-result ${item.tone}" ${interactive ? `id="example-${index}" role="tabpanel" aria-labelledby="outcome-${index}" ${index ? 'hidden' : ''}` : ''}>
+        ${symbol(item.icon)}<div><h2>${item.label}</h2><p>${item.result}</p></div></article>`).join('')}</div>
+      ${caption('Referral leaves the legal question open.')}</section>
+      <aside class="layer-stack">${label('Four data layers')}<ol>${layers.map((layer) => `<li>${layer}</li>`).join('')}</ol></aside></div>`
+  },
+
+  'proven-elsewhere': (slide) => `${heading(slide)}
+    <div class="precedents">${[
+      ['Tanzania', `<div class="precedent-comparison"><strong>≈$${TANZANIA.traditional}</strong><span aria-hidden="true">→</span><strong>$${TANZANIA.endOfProgram}</strong></div><p>Per customary occupancy certificate</p>`, 'Mobile participatory mapping'],
+      ['Rwanda', '<strong>Community-led</strong><p>Registration at national scale</p>', 'Assisted participation'],
+      ['India', '<strong>Bhoomi</strong><p>Existing records delivered through kiosks</p>', 'Citizen access to records'],
+    ].map(([name, finding, borrow]) => `<article><div class="country-top">${country(name)}<h2>${name}</h2></div><div class="finding">${finding}</div><p class="borrow">${icon('arrow-right')}${borrow}</p></article>`).join('')}</div>
+    ${caption('Precedents only. Soa must measure its own cost and quality.')}`,
+
+  'business-model': (slide) => `${heading(slide)}
+    <div class="market-line">${feature('landmark', 'Land institution', 'Commissions and governs')}<div class="market-arrow">${arrow()}<span>Service agreement</span></div>${feature('settings-2', 'Provider', 'Configures and supports')}</div>
+    <div class="canvas" aria-label="Business Model Canvas">${canvas.map(([key, title, glyph, items]) => `<article class="canvas-${key}"><h2>${icon(glyph)}${title}</h2>${list(items)}</article>`).join('')}</div>
+    ${caption('Complements ministry digitalization. Pricing and procurement to validate.')}`,
+
+  'technology': (slide) => `${heading(slide)}
+    <div class="architecture">
+      <section class="access-lane">${label('Access')}${feature('monitor', 'Assisted desk app')}${feature('smartphone', 'Low-bandwidth web')}${feature('messages-square', 'SMS status')}</section>
+      ${arrow()}
+      <section class="cloud-lane">${label('Cloud case platform')}
+        ${feature('workflow', 'Workflow', 'Roles · Audit log')}
+        ${feature('layers', 'Evidence store', 'Sources · Versions · Exports')}
+      </section>
+      ${arrow()}
+      <section class="registry-lane">${label('Public institution')}
+        ${feature('landmark', 'Title and parcel registry', 'Official IDs')}
+        ${feature('stamp', 'Public authority', 'Approves responses')}
+      </section>
+    </div>
+    <div class="assist-line">${feature('scan-search', 'AI assistance', 'OCR · Matches · Conflict flags')}
+      ${arrow()}${feature('user-round', 'Examiner reviews', 'Logged and overridable')}</div>
+    ${caption('Fictional prototype · Optional survey inputs: GNSS or drone data.')}`,
+
+  'governance': (slide) => `<div class="split-layout governance-layout">
+    <div class="split-copy">${heading(slide, 'Trust is<br/>the product.')}
+      <p class="lead">Public officials hold decision authority.</p>
+      ${caption('Sponsor and service owner set the purpose, coordinate offices and encourage defect reporting.')}</div>
+    <div class="trust-visual">
+      <div class="authority-lane">${feature('scan-search', 'Examine')}${arrow()}${feature('stamp', 'Authorize')}${arrow()}${feature('layers', 'Integrate')}</div>
+      <div class="security-lane">${[
+        ['lock-keyhole', 'Confidentiality', 'Role-based disclosure'],
+        ['shield-check', 'Integrity', 'Audit and versions'],
+        ['archive', 'Availability', 'Tested recovery'],
+      ].map(([glyph, title, copy]) => feature(glyph, title, copy)).join('')}</div>
+      ${caption('Independent review of sensitive corrections · Assisted access · Privacy and tenure review')}
+    </div></div>`,
+
+  'pilot-plan': (slide) => `<div class="split-layout pilot-layout">
+    <div class="split-copy">${heading(slide, 'Roll out only<br/>when ready.')}<p class="lead">Staff rehearse before citizen access opens.</p></div>
+    <ol class="pilot-rail">${milestones.map(([glyph, title, copy], i) => `<li>${symbol(glyph)}<div><strong>${title}</strong><span>${copy}</span></div></li>`).join('')}</ol>
     <section class="adkar"><h2>ADKAR</h2><ol>${adkar.map(([title, copy]) => `<li><strong>${title}</strong><span>${copy}</span></li>`).join('')}</ol></section>
-    <p class="strip">Open access after staff can handle difficult cases. Consider expansion after reviewing pilot evidence.</p>`,
-  'targets': () => `<div class="targets-toolbar"><div class="legend"><span><i class="baseline"></i>Assumed baseline</span><span><i class="goal"></i>Pilot target</span></div>
+    </div>`,
+
+  'targets': (slide) => `${heading(slide)}
+    <div class="targets-toolbar"><div class="legend"><span><i class="baseline"></i>Assumed baseline</span><span><i class="goal"></i>Pilot target</span></div>
     <div class="switch scenario-switch" role="group" aria-label="Pilot target scenario">${scenarios.map((scenario, i) => `<button type="button" aria-pressed="${i === 1}" data-scenario="${i}">${scenario}</button>`).join('')}</div><span class="print-scenarios">Base scenario bars</span></div>
     <div class="target-chart" role="group" aria-label="Four indicators comparing assumed baselines with selected pilot targets. Each row has its own unit and scale." aria-live="polite">${targetRows(1)}</div>
-    <p class="strip"><strong>Next step</strong> · Put a cost on avoided pages, visits and repeat submissions using the institution’s own figures.</p>
-    <p class="minor">Baselines are assumptions. Targets are goals, not results.</p>`,
-  'measurement': () => {
-    const { before, after } = targets[0]
-    const base = after[1]
+    ${caption('Planning scenarios only. Value avoided pages, visits and resubmissions using institution costs.')}`,
+
+  'measurement': (slide) => {
+    const { before, after: [, base] } = targets[0]
     const beforePct = before / COHORT * 100
     const afterPct = base / COHORT * 100
-    return `<div class="measurement-grid"><article class="card cohorts"><h2>Comparable cohorts</h2><p><strong>${COHORT}</strong> cases before</p><p><strong>${COHORT}</strong> cases after</p><p>Same eligibility and observation rules.</p></article>
-    <article class="card"><h2>What we record</h2>${list(measurement.checks)}</article>
-    <article class="card worked"><p class="eyebrow">Worked illustration</p><h2>${beforePct}% → ${afterPct}%</h2><p>If ${before}/${COHORT} become ${base}/${COHORT}, the improvement is <strong>${beforePct - afterPct} percentage points</strong>.</p>
-    <p>Approximate ${measurement.confidence}% interval: ${measurement.interval.join('–')} points.</p><p class="minor">Illustration, not a forecast. Shows association, not causation.</p></article></div>
-    <p class="strip">A concurrent comparison would strengthen attribution.</p>`
+    const dots = (value) => `<svg class="dot-field" viewBox="0 0 240 120" aria-hidden="true">${Array.from({ length: COHORT }, (_, i) =>
+      `<circle class="${i < value ? 'observed' : ''}" cx="${i % 20 * 12 + 6}" cy="${Math.floor(i / 20) * 12 + 6}" r="3.8"/>`).join('')}</svg>`
+    return `<div class="split-layout measurement-layout">
+      <div class="split-copy">${heading(slide, 'How we<br/>will know.')}<p class="lead">Two cohorts. Same rules.</p>
+        <ul class="check-list"><li>Log every eligible arrival</li><li>Review avoidability independently</li><li>Keep open and unknown cases visible</li></ul></div>
+      <figure class="evaluation">
+        ${label('Worked illustration · Avoidable resubmissions')}
+        <div class="cohort-row">${[
+          ['Before', before, beforePct], ['After', base, afterPct],
+        ].map(([name, value, pct]) => `<div><span>${name} · ${value} of ${COHORT}</span><strong>${pct}%</strong>${dots(value)}</div>`).join(arrow())}</div>
+        <figcaption><strong>${beforePct - afterPct} points fewer</strong><span>${measurement.confidence}% interval · ${measurement.interval.join('–')} points</span></figcaption>
+        ${caption('Illustration only · Association, not causation')}
+      </figure></div>`
   },
-  'team': () => `<div class="team-grid">${team.map((member, i) => `<article class="card team-card"><span class="initials" aria-hidden="true">${member.initials}</span><div><h2>${member.name}</h2><p>${member.role}</p><p class="minor">Slides ${slides.flatMap((slide, n) => slide.speaker === i ? [n + 1] : []).join(', ')}</p></div></article>`).join('')}</div>
-    <p class="strip">Built together. Every member presents and introduces their contribution.</p>`,
-  'close': (slide) => `<div class="story-copy"><p class="eyebrow">${slide.eyebrow}</p><h1>${slide.title}</h1>
-    <ol class="asks"><li>Validate scope with a competent institution.</li><li>Measure the baseline in Soa.</li></ol>
+
+  'team': (slide) => `${heading(slide)}
+    <div class="team-grid">${team.map((member, i) => `<article><span class="initials" aria-hidden="true">${member.initials}</span>
+    <h2>${member.name}</h2><p>${member.role}</p><small>Slides ${slides.flatMap((item, index) => item.speaker === i ? [index + 1] : []).join(', ')}</small></article>`).join('')}</div>
+    ${caption('Built together. Everyone presents.')}`,
+
+  'close': (slide, mode) => `<div class="closing-copy">${heading(slide, 'We ask for<br/>two things.')}
+    <ol class="asks"><li>Validate the scope with a competent institution.</li><li>Measure the baseline in Soa.</li></ol>
     <p class="closing-line">Behind the next parcel, another family is waiting for an answer.</p>
-    <small>Classroom proposal. Fictional demonstration records. No confirmed institutional partner or measured field outcome.</small>
-    <div class="questions"><a href="${SITE}"><img width="96" height="96" src="${qr}" alt="QR code for the Digital Cadastre presentation"/></a><strong>Questions?</strong></div>
-    </div><figure class="closing-image">${image()}<div class="closing-map">${parcelDrawing('closing', true)}<figcaption>Fictional parcel · ${sourceLinks(['osm'])}</figcaption></div></figure>`,
+    ${caption('Classroom proposal · Fictional records · No confirmed partner or field results')}
+    </div><figure class="closing-image">${image()}<div class="closing-map">${parcelDrawing('closing-' + mode, true)}</div></figure>
+    <div class="questions"><a href="${SITE}"><img width="86" height="86" src="${qr}" alt="QR code for the Digital Cadastre presentation"/></a><strong>Questions?</strong></div>`,
 }
 
 export function renderSlide(index, mode = 'live') {
   const slide = slides[index]
   const full = index === 0 || index === slides.length - 1
-  return `<article class="slide ${slide.id} ${full ? 'full' : ''} mode-${mode}" aria-label="Slide ${index + 1} of ${slides.length}">
-  ${full ? body[slide.id](slide, index, mode) : `${heading(slide)}<div class="slide-body">${body[slide.id]()}</div>${foot(slide, index)}`}</article>`
+  const dark = slide.id === 'two-folders' || slide.id === 'close'
+  return `<article class="slide ${slide.id} ${full ? 'full' : ''} ${dark ? 'dark' : ''} mode-${mode}" aria-label="Slide ${index + 1} of ${slides.length}">
+  ${full ? body[slide.id](slide, mode) : `<div class="slide-body">${body[slide.id](slide, mode)}</div>${foot(slide, index)}`}</article>`
 }

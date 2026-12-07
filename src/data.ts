@@ -57,19 +57,19 @@ export const cases = [
 ]
 
 export const targets = [
-  { label: 'Requests with avoidable resubmission', before: 80, after: [60, 40, 20], max: 200, unit: 'cases' },
-  { label: 'New paper submitted or created', before: 2400, after: [2000, 1600, 1400], max: 2400, unit: 'pages' },
-  { label: 'Extra visits just to ask for status', before: 300, after: [225, 120, 84], max: 300, unit: 'visits' },
+  { label: 'Avoidable resubmissions', before: 80, after: [60, 40, 20], max: 200, unit: 'cases' },
+  { label: 'New paper', before: 2400, after: [2000, 1600, 1400], max: 2400, unit: 'pages' },
+  { label: 'Status-only visits', before: 300, after: [225, 120, 84], max: 300, unit: 'visits' },
   { label: 'Complete evidence inventories', before: 100, after: [160, 190, 196], max: 200, unit: 'cases' },
 ]
 
 
 export const milestones = [
-  ['handshake', 'Agree the scope', 'Name the responsible office, assign roles and inspect existing tools.'],
-  ['scan-line', 'Digitize active files', 'Link readable copies and record where originals are kept.'],
-  ['shield-check', 'Test internal review', 'Staff demonstrate how they handle consistent, missing and conflicting evidence.'],
-  ['messages-square', 'Open citizen access', 'Offer an assisted desk, status updates and a correction route.'],
-  ['chart-no-axes-combined', 'Evaluate the pilot', 'Review comparable cases and decide whether to revise or extend.'],
+  ['handshake', 'Agree the scope', 'Name the responsible office'],
+  ['scan-line', 'Digitize active files', 'Link copies to originals'],
+  ['shield-check', 'Test internal review', 'Rehearse difficult cases'],
+  ['messages-square', 'Open citizen access', 'Open the assisted desk'],
+  ['chart-no-axes-combined', 'Evaluate the pilot', 'Review before expanding'],
 ]
 
 Object.assign(sources, {
@@ -137,20 +137,20 @@ export const team = [
   { name: 'Keabou Nguematio Thomson', initials: 'KNT', role: 'Research and evidence' },
   { name: 'Takem II Emmanuel Tobie', initials: 'TET', role: 'Workflow and data model' },
   { name: 'Umar Muhammad Sani', initials: 'UMS', role: 'Business model' },
-  { name: 'Abdullahi Bello', initials: 'AB', role: 'Technology and AI (assists, never decides)' },
+  { name: 'Abdullahi Bello', initials: 'AB', role: 'Technology design' },
   { name: 'Kamelieu Nguemeni Warel Joris', initials: 'KNWJ', role: 'Governance, security, measurement and change management' },
 ]
 
 export const canvas = [
-  ['partners', 'Key partners', ['Land institution and its existing programme', 'Communes and qualified surveyors', 'Hosting provider and referral authorities']],
-  ['activities', 'Key activities', ['Configure workflow and organize evidence', 'Train staff and integrate reviewed data', 'Support operations']],
-  ['resources', 'Key resources', ['Workflow, data model and review tools', 'Trained implementers', 'Documentation and export formats']],
-  ['value', 'Value propositions', ['Citizens get a traceable answer and a correction route', 'Institution gains reusable evidence, fewer repeats and auditable decisions']],
-  ['relationships', 'Customer relationships', ['Agreement and named service owner', 'Ongoing support', 'Quarterly quality reviews']],
-  ['channels', 'Channels', ['Assisted desk', 'Permitted digital channel', 'Institutional training']],
-  ['customers', 'Customer segments', ['Buyer: responsible land institution (e.g. MINDCAF)', 'Secondary: communes', 'Users: citizens, examiners and approvers']],
-  ['costs', 'Cost structure', ['Implementation and training', 'Hosting, security and support', 'Field checks where evidence has gaps']],
-  ['revenue', 'Revenue streams', ['Setup and configuration fee', 'Annual support and enablement agreement', 'Optional integration. Pricing to validate.']],
+  ['partners', 'Partners', 'handshake', ['Ministry · Communes', 'Surveyors · Referral bodies']],
+  ['activities', 'Activities', 'list-checks', ['Configure workflow', 'Train and support staff']],
+  ['resources', 'Resources', 'layers', ['Review tools', 'Staff and data model']],
+  ['value', 'Value', 'file-check', ['Traceable answers', 'Reusable evidence']],
+  ['relationships', 'Relationships', 'users-round', ['Named service owner', 'Quarterly reviews']],
+  ['channels', 'Channels', 'monitor', ['Desk · Web', 'Staff training']],
+  ['customers', 'Customers', 'landmark', ['Land institution pays', 'Commune expansion', 'Citizens and staff use']],
+  ['costs', 'Costs', 'settings-2', ['Setup · Training · Hosting · Support · Field checks']],
+  ['revenue', 'Revenue', 'receipt-text', ['Setup fee · Annual support · Optional integration']],
 ]
 
 export const slides = [
@@ -160,7 +160,7 @@ export const slides = [
     notes: '[Parcel outlines appear.] Then another person arrives. They have documents too. For the same land. Perhaps they also have a family waiting to build a future there. [Pause.] Two people. Two folders. Who can give them an answer they can trust?' },
   { id: 'why-hard', title: 'The evidence is scattered. Records disagree.', eyebrow: 'The evidence', time: 60, speaker: 0, refs: ['ins', 'soa', 'ministry', 'court'],
     notes: 'An official wants to help. But the evidence may be scattered across files and offices, with records that disagree. [NEW] The numbers show why. Fewer than one household in five owns with a title. In Soa’s own survey, about a third of declared owners reported holding one. And the Ministry and the Supreme Court both acknowledge overlapping parcels and contradictory decisions. These figures describe the problem; they do not measure disputes in Soa, and we will not pretend they do.' },
-  { id: 'the-idea', title: 'Help one family verify its records. Improve the system for the next.', eyebrow: 'The value proposition', time: 60, speaker: 1,
+  { id: 'the-idea', title: 'Help one family. Improve the system for the next.', eyebrow: 'The value proposition', time: 60, speaker: 1,
     notes: 'Our idea begins here. What if helping one family verify its records could also improve the system for the next family? Citizens bring information they already hold. Officials examine the sources and follow a clear process when evidence conflicts. Specialist teams integrate reviewed information and investigate the remaining gaps. Each case can leave behind an accountable response, and evidence someone else can reuse. We propose to test this approach in Soa before expanding it.' },
   { id: 'case-flow', title: 'One case, start to finish.', eyebrow: 'Case workflow and data', time: 75, speaker: 1, refs: ['course'],
     notes: '[NEW] Here is one case from start to finish. Nadia brings her papers. We link them to official references; a name match is never enough. An examiner checks the sources and records what is consistent, what is missing and what conflicts. If two plans overlap, both versions are preserved and sent to competent review. An authorized official signs the response. Only then does a specialist team update the record. Three outcomes: consistent, missing, conflicting. In every one, she gets an answer she can follow.' },
@@ -168,7 +168,7 @@ export const slides = [
     notes: `Our approach builds on methods that have already worked elsewhere. In Tanzania, USAID reported a cost of ${TANZANIA.endOfProgram} dollars per customary occupancy certificate by the end of its Land Tenure Assistance project, versus about ${TANZANIA.traditional} dollars using traditional methods. The project used participatory mapping and mobile tools. Rwanda demonstrated that community participation could support registration at national scale. India’s Bhoomi digitized existing records and gave citizens access through kiosks. For Soa, our hypothesis is straightforward: reuse reliable evidence, preserve each verification, and direct specialist work toward the gaps. The pilot will measure how much this saves while maintaining the quality required for public land administration.` },
   { id: 'business-model', title: 'Who pays, and for what?', eyebrow: 'Business Model Canvas', time: 90, speaker: 2, refs: ['procurement', 'digital'],
     notes: '[NEW] Who pays? The institution. We are a service provider: we configure workflows, organize evidence, train staff and support operations, under an institutional agreement. The citizen is the user, not the customer. Our value to the institution is fewer repeated submissions, less paper, auditable decisions and evidence it can reuse. Our costs are setup, training, hosting and support. We position ourselves next to the Ministry’s digitalization program, as a workflow layer, not a rival. Pricing will be set only after we validate the scope with a competent institution.' },
-  { id: 'technology', title: 'Cloud, data and AI that assists, never decides.', eyebrow: 'Proposed technology', time: 75, speaker: 3,
+  { id: 'technology', title: 'AI assists. Officials decide.', eyebrow: 'Proposed technology', time: 75, speaker: 3,
     notes: '[NEW] The platform is simple: a cloud case system with individual accounts, role permissions and a full audit log, connected to the institution’s existing title and parcel systems. AI has one job: help examiners work faster. It reads documents, proposes parcel matches, and flags overlaps and inconsistencies. It never decides. A designated public authority approves every response, and every AI suggestion can be reviewed and overridden.' },
   { id: 'governance', title: 'Trust is the product.', eyebrow: 'Governance, security and leadership', time: 75, speaker: 4, refs: ['course', 'law', 'fao'],
     notes: '[NEW] Trust is the product. Examiners prepare findings, public authorities decide, and integration staff apply reviewed updates. Sensitive corrections get independent review. Every action is logged, earlier versions are protected, and disclosure is limited; a case number alone never reveals a record. Cameroon’s 2024 personal-data law is part of the institutional review. Technical administrators have no authority over land decisions. Leadership means a clear public-service purpose, and making it safe for staff to report defects.' },
@@ -185,12 +185,12 @@ export const slides = [
 ]
 
 export const flow = [
-  ['inbox', 'Contribute', 'Bring documents and claim history through desk or web.'],
-  ['files', 'Associate', 'Link official title and parcel references beyond names.'],
-  ['scan-search', 'Verify', 'Compare authoritative sources. Record findings, gaps and uncertainty.'],
-  ['git-compare', 'Handle conflicts', 'Keep competing evidence. Assign an owner and next action.'],
-  ['stamp', 'Respond', 'An authorized official approves or issues a reasoned referral.'],
-  ['layers', 'Integrate', 'Apply approved, versioned updates subject to institutional acceptance.'],
+  ['inbox', 'Contribute', 'Documents and claims'],
+  ['files', 'Associate', 'Title and parcel IDs'],
+  ['scan-search', 'Verify', 'Official sources'],
+  ['git-compare', 'Handle conflicts', 'Preserve both versions'],
+  ['stamp', 'Respond', 'Authorized decision'],
+  ['layers', 'Integrate', 'Versioned update'],
 ]
 export const layers = ['Submission', 'Verified evidence', 'Authorized outcome', 'Integration record']
 
@@ -215,4 +215,18 @@ export const measurement = {
     'Review avoidability independently.', 'Record complexity, channel and examiner.'],
   interval: [11.1, 28.5],
   confidence: 95,
+}
+
+// Additional detail for rehearsals and the notes export.
+export const detailBySlide = {
+  'two-folders': ['Fictional claims. The optional flyover uses Natural Earth country outlines, geoBoundaries region polygons and OpenStreetMap street data via OpenMapTiles.'],
+  'why-hard': [
+    `INS interviewed ${INS.households.toLocaleString('en-US')} households. With-title rates were ${INS.urbanTitled}% urban and ${INS.ruralTitled}% rural. Occupancy is measured by household, not by land area.`,
+    `Soa surveyed ${SOA.properties.toLocaleString('en-US')} properties (${SOA.built.toLocaleString('en-US')} built and ${SOA.unbuilt} unbuilt). The donut uses only built-property records with a self-declared owner.`,
+  ],
+  'case-flow': cases.map(({ label, detail }) => `${label}: ${detail}`).concat('Case progress, evidence quality and legal status are separate fields. Closing service work or referring an issue leaves the legal question open.'),
+  'business-model': ['Optional integration and annual support are revenue streams. Cost drivers include the implementation team, hosting, security, training, a support desk and targeted field verification. Potential partners include qualified surveyors, hosting providers and competent referral authorities.', 'Price ranges, procurement eligibility and commercial feasibility require validation with an institution. Expansion would depend on the pilot evidence.'],
+  technology: ['Keep source provenance, versions, coordinate reference systems and precision. Export documented formats. Connect to the institution’s title and parcel systems and reuse identifiers. Limit SMS content to status notices.', 'Each AI suggestion is logged, reviewable and overridable. AI assists examiners and never decides. Optional future inputs include GNSS or drone survey data for geographic gaps. The classroom prototype simulates roles and records.'],
+  governance: safeguards.map(([title, detail]) => `${title}: ${detail}`).concat('Sensitive corrections need independent authorized review. Technical administrators have no land-decision authority. Agree hosting and retention with the institution. Cameroon’s personal-data law and the FAO tenure guidelines inform institutional review.'),
+  measurement: measurement.checks.concat('A concurrent comparison would strengthen attribution. The worked interval assumes independent cohorts.'),
 }

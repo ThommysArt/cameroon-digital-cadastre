@@ -1,21 +1,26 @@
 import './style.css'
 import {
-  createIcons, ArrowLeft, ArrowRight, ChartNoAxesCombined, Download, Files, Grid2x2, Handshake, Inbox,
-  Layers, Landmark, MessagesSquare, Monitor, NotebookPen, PanelsTopLeft, ScanLine, ScanSearch, ShieldCheck,
-  Stamp, GitCompare, UserRound, X,
+  createIcons, Archive, ArrowLeft, ArrowRight, ChartNoAxesCombined, CircleCheck, CornerDownLeft, CornerDownRight,
+  Download, FileCheck, Files, GitCompare, Grid2x2, Handshake, Inbox, Landmark, Layers, ListChecks, LockKeyhole, Maximize, Minimize,
+  MessagesSquare, Monitor, NotebookPen, PanelsTopLeft, ReceiptText, ScanLine, ScanSearch, Settings2, ShieldCheck,
+  Smartphone, Stamp, UserRound, UsersRound, Workflow, X,
 } from 'lucide'
 import { slides, scenarios } from './data.ts'
 import { icon } from './graphics.js'
 import { clock, count, noteContent, renderSlide, speaker, targetRows } from './slides.js'
 
-const icons = { ArrowLeft, ArrowRight, ChartNoAxesCombined, Download, Files, Grid2x2, Handshake, Inbox,
-  Layers, Landmark, MessagesSquare, Monitor, NotebookPen, PanelsTopLeft, ScanLine, ScanSearch, ShieldCheck,
-  Stamp, GitCompare, UserRound, X }
+const icons = {
+  Archive, ArrowLeft, ArrowRight, ChartNoAxesCombined, CircleCheck, CornerDownLeft, CornerDownRight, Download,
+  FileCheck, Files, GitCompare, Grid2x2, Handshake, Inbox, Landmark, Layers, ListChecks, LockKeyhole, Maximize, Minimize, MessagesSquare,
+  Monitor, NotebookPen, PanelsTopLeft, ReceiptText, ScanLine, ScanSearch, Settings2, ShieldCheck, Smartphone,
+  Stamp, UserRound, UsersRound, Workflow, X,
+}
 const paint = (root) => createIcons({ icons, root })
 const params = new URLSearchParams(location.search)
 const presenter = params.has('presenter')
 const capture = params.has('export')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const stacked = matchMedia('(max-width: 770px) and (orientation: portrait)')
 const base = import.meta.env.BASE_URL
 const downloads = `${base}exports/cameroon-digital-cadastre`
 const totalTime = slides.reduce((sum, slide) => sum + slide.time, 0)
@@ -35,6 +40,7 @@ let initialIntro = !presenter && !capture && active === 0 && !reducedMotion.matc
 let awaitingAudience = presenter
 let currentCase = 0
 let printReady = false
+let stopFlyover
 
 const button = (id, label, symbol, shortcut = '') => `<button id="${id}" type="button" aria-label="${label}" title="${label}${shortcut ? ` (${shortcut})` : ''}">${icon(symbol)}<span class="control-label">${label}</span></button>`
 const nav = () => `<nav class="controls" aria-label="Presentation controls">
@@ -42,7 +48,8 @@ const nav = () => `<nav class="controls" aria-label="Presentation controls">
   ${presenter ? '' : button('presenter-button', 'Presenter', 'panels-top-left', 'P') + button('notes-button', 'Notes', 'notebook-pen', 'N')}
   <details class="download-menu"><summary title="Downloads">${icon('download')}<span class="control-label">Downloads</span></summary>
   <div><a href="${downloads}.pdf" download>Slide PDF</a><a href="${downloads}-notes.pdf" download>PDF with speaker notes</a>
-  <a href="${downloads}.pptx" download>PowerPoint with speaker notes</a></div></details></div>
+  <a href="${downloads}.pptx" download>PowerPoint with speaker notes</a></div></details>
+  ${!presenter && document.fullscreenEnabled ? button('fullscreen', 'Enter fullscreen', 'maximize') : ''}</div>
   <div class="paging">${button('prev', 'Previous slide', 'arrow-left', '←')}<output id="slide-count" aria-live="polite"></output>${button('next', 'Next slide', 'arrow-right', '→')}</div>
 </nav>`
 const dialogs = () => `<dialog id="overview" aria-labelledby="overview-title"><div class="dialog-heading"><h2 id="overview-title">Slide overview</h2>${button('close-overview', 'Close overview', 'x')}</div>
@@ -67,7 +74,7 @@ paint(app)
 
 const stage = byId('stage')
 function fit() {
-  if (!presenter && matchMedia('(max-width: 720px) and (orientation: portrait)').matches && !capture) return
+  if (!presenter && stacked.matches && !capture) return
   document.documentElement.style.setProperty('--stage-scale', Math.min(innerWidth / 1920, (innerHeight - (capture ? 0 : 56)) / 1080))
   document.querySelectorAll('.mini').forEach((preview) => preview.style.setProperty('--mini-scale', preview.clientWidth / 1920))
 }
@@ -91,7 +98,48 @@ function showCase(index) {
   })
 }
 
+async function playFlyover(button) {
+  if (reducedMotion.matches || stacked.matches || button.disabled) return
+  const figure = stage.querySelector('.conflict-map')
+  button.disabled = true
+  const overlay = document.createElement('div')
+  overlay.className = 'map-flyover'
+  overlay.setAttribute('aria-hidden', 'true')
+  overlay.innerHTML = '<div class="geo-viewport"><div class="geo-surface"></div><p class="geo-loading" hidden></p><div class="geo-labels"></div></div><small class="flyover-credit">Natural Earth · geoBoundaries · © OpenMapTiles · © OpenStreetMap</small>'
+  figure.append(overlay)
+  let map
+  let finish
+  let remove
+  const stop = () => {
+    clearTimeout(finish)
+    clearTimeout(remove)
+    map?.destroy()
+    overlay.remove()
+    button.disabled = false
+  }
+  stopFlyover = stop
+  try {
+    const { mountMap } = await import('./map/tour.js')
+    if (!overlay.isConnected) return
+    map = mountMap(overlay, reducedMotion, 0)
+    if (!map) return stop()
+    requestAnimationFrame(() => {
+      if (!overlay.isConnected) return
+      overlay.classList.add('playing')
+      map.goTo(2)
+      finish = setTimeout(() => {
+        overlay.classList.remove('playing')
+        remove = setTimeout(stop, 450)
+      }, 3950)
+    })
+  } catch {
+    stop()
+  }
+}
+
 function setupSlide() {
+  const replay = stage.querySelector('[data-map-replay]')
+  replay?.addEventListener('click', () => playFlyover(replay))
   const tabs = stage.querySelector('.case-switch')
   if (tabs) {
     currentCase = 0
@@ -112,7 +160,7 @@ function setupSlide() {
       pause.textContent = 'Pause cycling'
     }
     pause.addEventListener('click', () => caseTimer ? stop() : start())
-    tabs.after(pause)
+    tabs.parentElement.append(pause)
     if (!pause.hidden) start()
     tabs.addEventListener('click', (event) => {
       const tab = event.target.closest('[data-case]')
@@ -144,6 +192,8 @@ function setupSlide() {
 
 function render() {
   clearInterval(caseTimer)
+  stopFlyover?.()
+  stopFlyover = undefined
   const slide = slides[active]
   byId('slide-count').value = count(active)
   byId('prev').disabled = active === 0
@@ -185,12 +235,19 @@ function updateHash(index, replace) {
 function navigate(index, { replace = false, notify = true } = {}) {
   const next = Math.max(0, Math.min(slides.length - 1, index))
   if (next === active) return
+  const fromOpening = active === 0
   stopIntro()
   active = next
   slideStartedAt = Date.now()
   updateHash(next, replace)
   render()
-  if (!presenter) window.scrollTo(0, 0)
+  if (!presenter) {
+    window.scrollTo(0, 0)
+    if (fromOpening && next === 1 && !capture && !params.has('print')) {
+      const replay = stage.querySelector('[data-map-replay]')
+      if (replay) playFlyover(replay)
+    }
+  }
   if (notify) channel?.postMessage({ type: 'slide', index: next, at: slideStartedAt })
 }
 
@@ -264,6 +321,26 @@ function preparePrint() {
   byId('print-deck').querySelectorAll('img').forEach((image) => { image.loading = 'eager' })
   paint(byId('print-deck'))
   printReady = true
+}
+
+const fullscreen = byId('fullscreen')
+if (fullscreen) {
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await document.documentElement.requestFullscreen()
+    } catch (error) {
+      console.warn('Fullscreen is unavailable.', error)
+    }
+  })
+  document.addEventListener('fullscreenchange', () => {
+    const entered = Boolean(document.fullscreenElement)
+    fullscreen.title = entered ? 'Exit fullscreen' : 'Enter fullscreen'
+    fullscreen.setAttribute('aria-label', fullscreen.title)
+    fullscreen.innerHTML = icon(entered ? 'minimize' : 'maximize')
+    paint(fullscreen)
+    fit()
+  })
 }
 
 byId('prev').onclick = () => move(-1)

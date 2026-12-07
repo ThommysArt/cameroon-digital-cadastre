@@ -4,7 +4,7 @@ import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright'
 import pptxgen from 'pptxgenjs'
 import { createServer } from 'vite'
-import { slides, sources } from '../src/data.ts'
+import { detailBySlide, slides, sources } from '../src/data.ts'
 
 const output = new URL('../public/exports/', import.meta.url)
 const title = 'Digital Cadastre · Cameroon'
@@ -64,7 +64,7 @@ try {
         const { title, detail, url } = sources[key]
         return [title + '. ' + detail, url].filter(Boolean).join(' ')
       })
-      const notes = [definition.notes, ...references].join('\n\n')
+      const notes = [definition.notes, ...(detailBySlide[definition.id] ?? []), ...references].join('\n\n')
       slide.addNotes(notes)
     }
     await deck.writeFile({ fileName: fileURLToPath(new URL(`${filename}.pptx`, output)), compression: true })

@@ -24,18 +24,18 @@ const planB = 'M386 219 655 154 767 375 468 445Z'
 export function parcelDrawing(id, close = false) {
   return `<svg class="parcel-map" viewBox="0 0 900 540" role="img" aria-label="${close ? 'One fictional parcel outlined over a simplified street map.' : 'Two fictional parcel plans overlap in the hatched area of a simplified street map.'}">
   <defs>
-    <pattern id="grid-${id}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#bcc8b6" stroke-width=".8"/></pattern>
-    <pattern id="hatch-${id}" width="13" height="13" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M0 0V13" stroke="#a5412b" stroke-width="4"/></pattern>
+    <linearGradient id="land-${id}" x2="1" y2="1"><stop stop-color="#203d32"/><stop offset="1" stop-color="#446049"/></linearGradient>
+    <pattern id="grid-${id}" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#afcab0" stroke-opacity=".25" stroke-width=".8"/></pattern>
+    <pattern id="hatch-${id}" width="13" height="13" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M0 0V13" stroke="#f3bd91" stroke-width="4"/></pattern>
     <clipPath id="clip-${id}"><path d="${planB}"/></clipPath>
   </defs>
-  <rect width="900" height="540" fill="#e6ebdf"/>
+  <rect width="900" height="540" fill="url(#land-${id})"/>
   <rect width="900" height="540" fill="url(#grid-${id})"/>
-  <path d="${maps.roads}" fill="none" stroke="#bec2ae" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="${maps.roads}" fill="none" stroke="#faf9f3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="plan plan-a" pathLength="1" d="${planA}" fill="#68916e" fill-opacity=".26" stroke="#376c4a" stroke-width="6"/>
-  ${close ? '' : `<path class="plan plan-b" pathLength="1" d="${planB}" fill="#bd674e" fill-opacity=".2" stroke="#a5412b" stroke-width="6"/>
+  <path d="${maps.roads}" fill="none" stroke="#9bb192" stroke-opacity=".42" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="plan plan-a" pathLength="1" d="${planA}" fill="#9ebc82" fill-opacity=".29" stroke="#d4e7a7" stroke-width="4"/>
+  ${close ? '' : `<path class="plan plan-b" pathLength="1" d="${planB}" fill="#bf805d" fill-opacity=".23" stroke="#e9a47e" stroke-width="4"/>
   <path class="overlap" d="${planA}" fill="url(#hatch-${id})" clip-path="url(#clip-${id})"/>
-  <g fill="#1f3328" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="500" paint-order="stroke" stroke="#f8f6ea" stroke-width="5"><text x="275" y="270">NADIA</text><text x="563" y="319">STRANGER</text></g>`}
+  <g fill="#fffae9" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="500" paint-order="stroke" stroke="#244137" stroke-width="5"><text x="284" y="249">NADIA</text><text x="586" y="302">STRANGER</text></g>`}
 </svg>`
 }
 

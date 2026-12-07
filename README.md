@@ -10,7 +10,7 @@ npm ci
 npm run dev
 ```
 
-Navigate with the arrows, Space, Page Up, Page Down, Home, End, or a swipe. Press **O** or **G** for the overview, **P** for a synchronized presenter window, and **N** for rehearsal notes. Append `?presenter` to open presenter mode directly. The allocated slide times total 14:35.
+Navigate with the arrows, Space, Page Up, Page Down, Home, End, or a swipe. Use the fullscreen button for projection. The second slide includes a replay of the original map flyover on larger screens. Press **O** or **G** for the overview, **P** for a synchronized presenter window, and **N** for rehearsal notes. Append `?presenter` to open presenter mode directly. The allocated slide times total 14:35.
 
 Ctrl+P prints the 14 slides in landscape. Open `?print=notes` and print for a notes page after each slide. The Downloads menu serves both PDFs and the PowerPoint, with full-slide images and embedded notes.
 
