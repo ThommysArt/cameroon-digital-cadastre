@@ -6,7 +6,7 @@ export const photoAlt = 'Fictional Nadia holds a folder on a red-earth plot with
 
 export function globe() {
   return `<div class="globe-intro" aria-hidden="true">
-    <div class="globe-text"><span class="eyebrow">Digital Cadastre · Cameroon</span><strong>Somewhere on this planet,<br/>a family is building its future.</strong><span>ECE École d’Ingénieurs · Option B</span></div>
+    <div class="globe-text"><span class="eyebrow">A fictional story · Cameroon</span><strong>Somewhere on this planet,<br/>a family is building its future.</strong><span>ECE École d’Ingénieurs · Option B</span></div>
     <svg class="globe" viewBox="0 0 640 640">
       <defs><clipPath id="globe-edge"><circle cx="320" cy="320" r="290"/></clipPath><radialGradient id="ocean"><stop stop-color="#375749"/><stop offset="1" stop-color="#182e25"/></radialGradient></defs>
       <circle cx="320" cy="320" r="290" fill="url(#ocean)" stroke="#77a287" stroke-width="2"/>

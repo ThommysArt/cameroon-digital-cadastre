@@ -198,6 +198,7 @@ em { color: var(--accent); font-style: normal; }
 .case-result.conflict { background: #f2e3d9; }
 .layer-stack { background: var(--forest); color: var(--paper); border-radius: 12px; padding: 20px 24px; }
 .layer-stack .eyebrow { color: var(--lime); }
+.layer-stack .caption { color: #d7e4d1; margin-top: 12px; }
 .layer-stack ol { margin-top: 13px; padding-left: 25px; columns: 2; font-size: 24px; }
 .layer-stack li { padding: 5px 0; break-inside: avoid; }
 

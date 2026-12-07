@@ -28,8 +28,8 @@ Use `npm run export:pdf` or `npm run export:pptx` to regenerate one format. Vite
 
 Slide timing, sources, survey figures, pilot scenarios, and the Group 5 roster are in [src/data.ts](src/data.ts). The presentation shows the sources for each claim and includes full references in the notes. The street base is simplified from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL, via the OpenFreeMap/OpenMapTiles data used by the earlier deck. The parcel outlines are fictional. Country silhouettes use [Natural Earth](https://www.naturalearthdata.com/).
 
-- Tanzania. USAID, [*Case Study: The Evolution of MAST*](https://www.land-links.org/wp-content/uploads/2022/07/Case-Study-Evolution-of-MAST-July-2022.pdf#page=9), July 2022, p. 7. The cost comparison is for production of a customary occupancy certificate.
-- Rwanda. Ministry of Environment, [Land Tenure Regularisation Programme closure remarks](https://www.environment.gov.rw/news-detail/remarks-by-minister-biruta-at-land-tenure-regularisation-programme-closure-workshop-1).
-- India. Government of Karnataka, [Bhoomi project summary](https://bagalkot.nic.in/en/bhoomi/).
+- Tanzania. USAID, [*Leveraging MAST in Natural Resource Management*](https://www.land-links.org/wp-content/uploads/2022/06/Case-Study-Leveraging-MAST-in-NRM-2022-5-508.pdf#page=2), p. 2. The cost comparison is for production of a customary occupancy certificate.
+- Rwanda. Ali, Deininger and Duponchel (2016), [Rwanda’s Land Tenure Regularization](https://documents1.worldbank.org/curated/en/722291468195545378/pdf/WPS7705.pdf), section 2.
+- India. World Bank case study, [Bhoomi: Online Delivery of Land Records](https://documents1.worldbank.org/curated/en/209541468774682650/pdf/308280IN0Bhoomi01see0also0307591.pdf), pp. 18–19.
 
-The team still needs to confirm the roster transcription and speaker assignments, the lecturer’s acceptance of the web format, the proposed technology choices, the procurement and pricing assumptions, and the cost inputs for pilot evaluation.
+The team still needs to confirm the five names on file, whether a sixth member should be included, and the proposed speaker assignments, the lecturer’s acceptance of the web format, the proposed technology choices, the procurement and pricing assumptions, and the cost inputs for pilot evaluation.

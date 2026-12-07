@@ -48,7 +48,7 @@ export const cases = [
   },
   {
     label: 'Missing source', icon: 'archive', tone: 'warn',
-    result: 'Verification limited', detail: 'The response explains which file could not be found and assigns a search.',
+    result: 'Verification limited', detail: 'The registry archivist searches for the missing survey plan.',
   },
   {
     label: 'Conflict', icon: 'git-compare', tone: 'conflict',
@@ -76,7 +76,7 @@ Object.assign(sources, {
   procurement: {
     title: 'MINHDU · Initial selection notice',
     detail: '2 June 2026. Notice 0084/E/2/ASI/MINHDU/PVGFD/CSPM/CCCM-AG/2026, equipment for digital land services.',
-    url: "https://new.armp.cm/details?id_publication=6404&type_publication=AMI",
+    url: "https://www.armp.cm/details?id_publication=6404&type_publication=AMI",
   },
   digital: {
     title: 'MINDCAF · Land digitalization workshop',
@@ -90,7 +90,7 @@ Object.assign(sources, {
   law: {
     title: 'Cameroon · Law No. 2024/017',
     detail: 'Personal data protection, 23 December 2024.',
-    url: 'https://www.prc.cm/en/news/the-acts/laws/7602-law-no-2024-017-of-23-december-2024-to-authorize-the-president-of-the-republic-to-ratify-the-beijing-treaty-on-audio-visual-performances-adopted-in-beijing-china-on-24-june-2019',
+    url: 'https://www.prc.cm/en/news/the-acts/laws/7602',
   },
   fao: {
     title: 'FAO · Voluntary tenure guidelines',
@@ -103,19 +103,19 @@ Object.assign(sources, {
     url: 'https://doi.org/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I',
   },
   tanzania: {
-    title: 'USAID · The Evolution of MAST',
-    detail: 'July 2022 case study, p. 7. Cost to produce a Certificate of Customary Right of Occupancy (CCRO) by the end of Land Tenure Assistance, versus traditional methods.',
-    url: 'https://www.land-links.org/wp-content/uploads/2022/07/Case-Study-Evolution-of-MAST-July-2022.pdf#page=9',
+    title: 'USAID · Leveraging MAST in Natural Resource Management',
+    detail: 'Case study, p. 2. Reported per-parcel cost of issuing a Certificate of Customary Right of Occupancy (CCRO) using MAST.',
+    url: 'https://www.land-links.org/wp-content/uploads/2022/06/Case-Study-Leveraging-MAST-in-NRM-2022-5-508.pdf#page=2',
   },
   rwanda: {
-    title: 'Rwanda · Programme closure remarks',
-    detail: 'Ministry of Environment. National Land Tenure Regularisation Programme and citizen participation.',
-    url: 'https://www.environment.gov.rw/news-detail/remarks-by-minister-biruta-at-land-tenure-regularisation-programme-closure-workshop-1',
+    title: 'World Bank · Rwanda’s Land Tenure Regularization',
+    detail: 'Ali, Deininger and Duponchel (2016), WPS 7705, section 2. Participatory demarcation and national rollout.',
+    url: 'https://documents1.worldbank.org/curated/en/722291468195545378/pdf/WPS7705.pdf',
   },
   india: {
     title: 'Karnataka · Bhoomi',
-    detail: 'Government of Karnataka, Bagalkote district. Digitization of existing records and delivery through citizen kiosks.',
-    url: 'https://bagalkot.nic.in/en/bhoomi/',
+    detail: 'World Bank case study, Online Delivery of Record of Rights, Tenancy and Crops to Farmers in India, pp. 18–19. Data validation against original records and delivery through kiosks.',
+    url: 'https://documents1.worldbank.org/curated/en/209541468774682650/pdf/308280IN0Bhoomi01see0also0307591.pdf',
   },
   osm: {
     title: 'Map data © OpenStreetMap contributors',
@@ -142,15 +142,15 @@ export const team = [
 ]
 
 export const canvas = [
-  ['partners', 'Partners', 'handshake', ['Ministry · Communes', 'Surveyors · Referral bodies']],
-  ['activities', 'Activities', 'list-checks', ['Configure workflow', 'Train and support staff']],
-  ['resources', 'Resources', 'layers', ['Review tools', 'Staff and data model']],
-  ['value', 'Value', 'file-check', ['Traceable answers', 'Reusable evidence']],
-  ['relationships', 'Relationships', 'users-round', ['Named service owner', 'Quarterly reviews']],
-  ['channels', 'Channels', 'monitor', ['Desk · Web', 'Staff training']],
-  ['customers', 'Customers', 'landmark', ['Land institution pays', 'Commune expansion', 'Citizens and staff use']],
-  ['costs', 'Costs', 'settings-2', ['Setup · Training · Hosting · Support · Field checks']],
-  ['revenue', 'Revenue', 'receipt-text', ['Setup fee · Annual support · Optional integration']],
+  ['partners', 'Key partners', 'handshake', ['Land ministry and communes', 'Surveyors and reviewers', 'Hosting provider', 'Competent referral bodies']],
+  ['activities', 'Key activities', 'list-checks', ['Configure workflow', 'Organize evidence and integrate data', 'Train and support staff']],
+  ['resources', 'Key resources', 'layers', ['Review tools and data model', 'Trained implementers', 'Documentation and export formats']],
+  ['value', 'Value propositions', 'file-check', ['Citizens get a traceable answer and a correction route', 'Officials can reuse evidence and audit decisions', 'Fewer repeat submissions and less paper']],
+  ['relationships', 'Customer relationships', 'users-round', ['Institutional agreement and service owner', 'Ongoing support and quarterly quality review']],
+  ['channels', 'Channels', 'monitor', ['Assisted desk', 'Permitted digital channel', 'Staff training']],
+  ['customers', 'Customer segments', 'landmark', ['Primary buyer: responsible land institution (e.g. MINDCAF)', 'Secondary customers: communes', 'Users: citizens, examiners and approvers']],
+  ['costs', 'Cost structure', 'settings-2', ['Implementation and training · Hosting and security · Support desk · Field verification']],
+  ['revenue', 'Revenue streams', 'receipt-text', ['Setup and configuration · Annual support and training · Optional integration']],
 ]
 
 export const slides = [
@@ -163,9 +163,9 @@ export const slides = [
   { id: 'the-idea', title: 'Help one family. Improve the system for the next.', eyebrow: 'The value proposition', time: 60, speaker: 1,
     notes: 'Our idea begins here. What if helping one family verify its records could also improve the system for the next family? Citizens bring information they already hold. Officials examine the sources and follow a clear process when evidence conflicts. Specialist teams integrate reviewed information and investigate the remaining gaps. Each case can leave behind an accountable response, and evidence someone else can reuse. We propose to test this approach in Soa before expanding it.' },
   { id: 'case-flow', title: 'One case, start to finish.', eyebrow: 'Case workflow and data', time: 75, speaker: 1, refs: ['course'],
-    notes: '[NEW] Here is one case from start to finish. Nadia brings her papers. We link them to official references; a name match is never enough. An examiner checks the sources and records what is consistent, what is missing and what conflicts. If two plans overlap, both versions are preserved and sent to competent review. An authorized official signs the response. Only then does a specialist team update the record. Three outcomes: consistent, missing, conflicting. In every one, she gets an answer she can follow.' },
+    notes: '[NEW] Here is one case from start to finish. Nadia brings her papers. We link them to official references; a name match is never enough. An examiner checks the sources and records what is consistent, what is missing and what conflicts. If two plans overlap, both versions are preserved and sent to competent review. An authorized official signs the response. Only then can specialists submit a versioned update for the institution to accept or reject. Three outcomes: consistent, missing, conflicting. In every one, she gets an answer she can follow.' },
   { id: 'proven-elsewhere', title: 'Methods that have already worked.', eyebrow: 'Precedents abroad', time: 60, speaker: 0, refs: ['tanzania', 'rwanda', 'india'],
-    notes: `Our approach builds on methods that have already worked elsewhere. In Tanzania, USAID reported a cost of ${TANZANIA.endOfProgram} dollars per customary occupancy certificate by the end of its Land Tenure Assistance project, versus about ${TANZANIA.traditional} dollars using traditional methods. The project used participatory mapping and mobile tools. Rwanda demonstrated that community participation could support registration at national scale. India’s Bhoomi digitized existing records and gave citizens access through kiosks. For Soa, our hypothesis is straightforward: reuse reliable evidence, preserve each verification, and direct specialist work toward the gaps. The pilot will measure how much this saves while maintaining the quality required for public land administration.` },
+    notes: `Our approach builds on methods that have already worked elsewhere. In Tanzania, USAID reported a cost of ${TANZANIA.endOfProgram} dollars per customary occupancy certificate by the end of its Land Tenure Assistance project, versus about ${TANZANIA.traditional} dollars using traditional methods. The project used participatory mapping and mobile tools. Rwanda demonstrated that community participation could support registration at national scale. India’s Bhoomi showed the value of verifying digitized records against existing records and giving citizens access through kiosks. For Soa, our hypothesis is straightforward: reuse reliable evidence, preserve each verification, and direct specialist work toward the gaps. The pilot will test whether this saves work while maintaining the quality required for public land administration.` },
   { id: 'business-model', title: 'Who pays, and for what?', eyebrow: 'Business Model Canvas', time: 90, speaker: 2, refs: ['procurement', 'digital'],
     notes: '[NEW] Who pays? The institution. We are a service provider: we configure workflows, organize evidence, train staff and support operations, under an institutional agreement. The citizen is the user, not the customer. Our value to the institution is fewer repeated submissions, less paper, auditable decisions and evidence it can reuse. Our costs are setup, training, hosting and support. We position ourselves next to the Ministry’s digitalization program, as a workflow layer, not a rival. Pricing will be set only after we validate the scope with a competent institution.' },
   { id: 'technology', title: 'AI assists. Officials decide.', eyebrow: 'Proposed technology', time: 75, speaker: 3,
@@ -178,19 +178,19 @@ export const slides = [
     notes: '[NEW] Per two hundred comparable requests: repeated paperwork from eighty cases to forty. Paper from twenty-four hundred pages to sixteen hundred. Status-only visits from three hundred to one hundred twenty. Complete evidence inventories from one hundred to one hundred ninety. These baselines are assumptions and these targets are goals, not results. The pilot exists to measure them, and to put a cost on each avoided page and visit with the institution’s own figures.' },
   { id: 'measurement', title: 'How we will know.', eyebrow: 'Evaluation design', time: 50, speaker: 4, refs: ['wilson', 'newcombe'],
     notes: '[NEW] We compare two cohorts of two hundred cases with the same rules. If we observe eighty repeat cases before and forty after, the improvement is twenty percentage points, with an interval of about eleven to twenty-eight. That shows an association, not proof of cause, and we will say so. Unknown outcomes are never counted as successes.' },
-  { id: 'team', title: 'Five people, six responsibilities.', eyebrow: 'Group 5 · The team', time: 30, speaker: null,
+  { id: 'team', title: 'Who worked on what?', eyebrow: 'Group 5 · The team', time: 30, speaker: null,
     notes: '[NEW] Each of us owned one part of this proposal, and we built it together. [Each member names their own area in one sentence.]' },
   { id: 'close', title: 'We ask for two things.', eyebrow: 'Digital cadastre · Cameroon', time: 40, speaker: 2,
     notes: '[NEW] We ask for two things: validate the scope with a competent institution, and measure the baseline in Soa. [Pause.] Because behind the next parcel on the screen, there is another family waiting for an answer.' },
 ]
 
 export const flow = [
-  ['inbox', 'Contribute', 'Documents and claims'],
-  ['files', 'Associate', 'Title and parcel IDs'],
-  ['scan-search', 'Verify', 'Official sources'],
-  ['git-compare', 'Handle conflicts', 'Preserve both versions'],
-  ['stamp', 'Respond', 'Authorized decision'],
-  ['layers', 'Integrate', 'Versioned update'],
+  ['inbox', 'Contribute', 'Share documents and claim history at the desk or online'],
+  ['files', 'Associate', 'Link official title and parcel IDs. A name match alone is insufficient.'],
+  ['scan-search', 'Verify', 'Compare official sources and record findings and gaps'],
+  ['git-compare', 'Handle conflicts', 'Preserve both versions and assign the next action'],
+  ['stamp', 'Respond', 'An authorized official approves the response or referral'],
+  ['layers', 'Integrate', 'Submit a versioned update for institutional acceptance'],
 ]
 export const layers = ['Submission', 'Verified evidence', 'Authorized outcome', 'Integration record']
 

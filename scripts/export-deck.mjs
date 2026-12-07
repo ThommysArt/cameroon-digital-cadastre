@@ -21,6 +21,7 @@ try {
   await server.listen()
   browser = await chromium.launch({ executablePath: process.env.CADASTRE_CHROMIUM_PATH })
   const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+  page.setDefaultNavigationTimeout(90_000)
   const root = server.resolvedUrls.local[0]
 
   async function ready() {
