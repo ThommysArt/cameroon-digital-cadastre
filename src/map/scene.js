@@ -83,7 +83,7 @@ function roadMesh({ roads, widths, height }, rank) {
 
 export function createScene(container) {
   const canvas = document.createElement('canvas')
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false })
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, failIfMajorPerformanceCaveat: true })
   if (!gl) return null
   let renderer
   try {

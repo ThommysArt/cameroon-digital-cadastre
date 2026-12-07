@@ -126,11 +126,11 @@ async function playFlyover(button) {
     requestAnimationFrame(() => {
       if (!overlay.isConnected) return
       overlay.classList.add('playing')
-      map.goTo(2)
       finish = setTimeout(() => {
         overlay.classList.remove('playing')
         remove = setTimeout(stop, 450)
       }, 3950)
+      map.goTo(2)
     })
   } catch {
     stop()
